@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vicky Fitness | Strength, Conditioning & AI Coaching</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Material 3 Expressive Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            m3Bg: '#F8F9FA',
+            m3Ink: '#1F1F1F',
+            m3Sub: '#5F6368',
+            m3Blue: '#1A73E8',
+            m3BlueSoft: '#E8F0FE',
+            m3Mint: '#137333',
+            m3MintSoft: '#E6F4EA',
+            m3MintBright: '#A8DAB5',
+            m3AmberSoft: '#FEF7E0',
+            m3AmberText: '#B06000',
+            m3Lavender: '#F3E8FD',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --m3-ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #F8F9FA;
+      color: #1F1F1F;
+      overflow-x: hidden;
+    }
+
+    .m3-card {
+      border-radius: 28px;
+      transition: transform 0.32s var(--m3-ease), box-shadow 0.32s var(--m3-ease);
+    }
+    .m3-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -16px rgba(31, 31, 31, 0.14);
+    }
+
+    .m3-btn {
+      transition: transform 0.2s var(--m3-ease), background-color 0.2s ease, box-shadow 0.25s var(--m3-ease);
+    }
+    .m3-btn:active {
+      transform: scale(0.96);
+    }
+
+    .gemini-fab {
+      background: linear-gradient(135deg, #1A73E8 0%, #4285F4 45%, #137333 100%);
+      box-shadow: 0 10px 28px -6px rgba(26, 115, 232, 0.5);
+    }
+    .gemini-fab:hover {
+      box-shadow: 0 14px 34px -4px rgba(26, 115, 232, 0.65);
+      transform: translateY(-2px);
+    }
+
+    #gymAiBox {
+      transform-origin: bottom right;
+      transition: opacity 0.26s var(--m3-ease), transform 0.32s var(--m3-ease), visibility 0.26s;
+    }
+    #gymAiBox.chat-closed {
+      opacity: 0;
+      transform: translateY(16px) scale(0.94);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #gymAiBox.chat-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s var(--m3-ease), transform 0.6s var(--m3-ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-24 md:pb-0 selection:bg-blue-100 selection:text-m3Blue">
+
+  <!-- 1. FLOATING GOOGLE MATERIAL 3 PILL NAVBAR -->
+  <header class="sticky top-3 z-40 px-4 sm:px-6 pt-1">
+    <nav class="max-w-6xl mx-auto bg-white/90 backdrop-blur-xl border border-black/[0.07] rounded-full px-4 sm:px-6 h-16 flex items-center justify-between shadow-[0_6px_24px_rgba(0,0,0,0.05)]">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-m3Ink text-m3MintBright flex items-center justify-center font-display font-extrabold text-sm tracking-tight">
+          VF
+        </span>
+        <div class="leading-tight">
+          <p class="font-display font-bold text-base sm:text-lg text-m3Ink tracking-tight">Vicky Fitness</p>
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-m3Sub">Strength & AI Gym</p>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-2 text-sm font-medium text-m3Sub">
+        <a href="#zones" class="px-4 py-2 rounded-full hover:bg-black/[0.05] hover:text-m3Ink transition">Training Zones</a>
+        <a href="#calculator" class="px-4 py-2 rounded-full hover:bg-black/[0.05] hover:text-m3Ink transition">BMI & Protein</a>
+        <a href="#plans" class="px-4 py-2 rounded-full hover:bg-black/[0.05] hover:text-m3Ink transition">Offers & Plans</a>
+      </div>
+
+      <a href="#trial" class="m3-btn whitespace-nowrap bg-m3Ink hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full">
+        Book Free Trial
+      </a>
+    </nav>
+  </header>
+
+  <!-- 2. MATERIAL 3 EXPRESSIVE BENTO HERO -->
+  <section class="px-4 sm:px-6 md:px-10 pt-8 pb-12 md:pt-12 md:pb-16 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <!-- Main Expressive White Hero Card -->
+      <div class="lg:col-span-7 bg-white border border-black/[0.06] m3-card p-7 sm:p-10 md:p-12 flex flex-col justify-between shadow-sm">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-m3Mint animate-pulse"></span>
+            Limited Offer: Monthly ₹999 &nbsp;•&nbsp; 3 Months ₹2,499
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-[3.75rem] text-m3Ink mt-6 leading-[1.04] tracking-[-0.03em]">
+            Train smarter at<br />
+            <span class="text-m3Blue">Vicky Fitness.</span>
+          </h1>
+
+          <p class="text-m3Sub mt-5 text-base sm:text-[17px] leading-relaxed max-w-xl">
+            Pro strength equipment, result-driven fat-loss & muscle-gain training, practical Indian diet guidance, and a 24/7 AI Fitness Coach — everything you need to transform.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#trial" class="m3-btn text-center bg-m3Blue hover:bg-blue-700 text-white font-semibold px-7 py-4 rounded-full text-sm sm:text-base shadow-sm">
+              Claim Free Trial Pass →
+            </a>
+            <a href="#plans" class="m3-btn text-center bg-m3BlueSoft hover:bg-blue-100 text-m3Blue font-semibold px-7 py-4 rounded-full text-sm sm:text-base">
+              View Discounted Plans
+            </a>
+          </div>
+        </div>
+
+        <!-- Material Tonal Metric Chips -->
+        <div class="mt-9 pt-7 border-t border-black/[0.07] grid grid-cols-3 gap-3">
+          <div class="bg-m3Bg rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-m3Blue">₹999</p>
+            <p class="text-[11px] font-medium text-m3Sub mt-0.5"><span class="line-through opacity-60">₹1,199</span> / Month</p>
+          </div>
+          <div class="bg-m3Bg rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-m3Mint">₹2,499</p>
+            <p class="text-[11px] font-medium text-m3Sub mt-0.5"><span class="line-through opacity-60">₹3,600</span> / 3 Mos</p>
+          </div>
+          <div class="bg-m3Bg rounded-2xl p-3.5 sm:p-4">
+            <p class="font-display text-2xl sm:text-3xl font-bold text-m3Ink">24/7</p>
+            <p class="text-[11px] font-medium text-m3Sub mt-0.5">AI Fitness Coach</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stacked Expressive Visual Bento -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="relative flex-1 min-h-[280px] rounded-[28px] overflow-hidden bg-m3Ink shadow-sm group">
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=85"
+            alt="Vicky Fitness Strength Training Floor"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+          <div class="absolute bottom-5 inset-x-5 flex items-end justify-between gap-3">
+            <div class="text-white">
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur px-3 py-1 rounded-full">Vicky Fitness Floor</span>
+              <p class="font-display font-bold text-2xl mt-2 leading-tight">Pro Strength & Cardio Zone</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark Graphite Material Anchor Pill Card -->
+        <div class="bg-m3Ink text-white m3-card p-6 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-m3MintBright">Special Offer Live</p>
+            <p class="font-display font-bold text-xl mt-1">Save ₹1,101 on 3-Month Plan</p>
+            <p class="text-xs text-neutral-400 mt-1">Book your free gym tour & lock your discount today.</p>
+          </div>
+          <a href="#trial" class="m3-btn shrink-0 w-12 h-12 rounded-full bg-m3MintBright text-m3Ink flex items-center justify-center font-bold text-lg hover:bg-white">
+            →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TRAINING ZONES (MATERIAL 3 TONAL COLOR CONTAINERS) -->
+  <section id="zones" class="px-4 sm:px-6 md:px-10 py-10 max-w-6xl mx-auto reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-m3Blue">Inside Vicky Fitness</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3Ink mt-1 tracking-tight">Built for real results.</h2>
+      </div>
+      <p class="text-sm text-m3Sub max-w-md">Dedicated zones for heavy strength training, fat-burning cardio, and beginner-friendly guided workouts.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+      <div class="md:col-span-5 bg-m3BlueSoft m3-card m3-card-hover p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3Blue text-xs font-bold px-3.5 py-1 rounded-full">01 • Strength</span>
+          <h3 class="font-display font-bold text-2xl text-m3Ink mt-4">Heavy Racks & Modern Machines</h3>
+          <p class="text-sm text-m3Sub mt-2 leading-relaxed">Well-maintained strength machines, free weights, cable stations, and progressive training space for all levels.</p>
+        </div>
+        <div class="mt-6 rounded-2xl overflow-hidden h-40">
+          <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80" alt="Weight Training Equipment" loading="lazy" class="w-full h-full object-cover" />
+        </div>
+      </div>
+
+      <div class="md:col-span-4 bg-m3MintSoft m3-card m3-card-hover p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3Mint text-xs font-bold px-3.5 py-1 rounded-full">02 • Coaching</span>
+          <h3 class="font-display font-bold text-2xl text-m3Ink mt-4">Practical Indian Diet & Support</h3>
+          <p class="text-sm text-m3Sub mt-2 leading-relaxed">No confusing charts — get simple veg/non-veg ghar-ka-khana protein targets and proper exercise form guidance.</p>
+        </div>
+        <div class="mt-6 bg-white/80 rounded-2xl p-4">
+          <p class="text-xs font-bold text-m3Mint">Beginner Friendly</p>
+          <p class="text-xs text-m3Sub mt-1">Step-by-step workout split for fat loss, muscle gain, or stamina.</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 bg-m3AmberSoft m3-card m3-card-hover p-7 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3AmberText text-xs font-bold px-3.5 py-1 rounded-full">03 • Environment</span>
+          <h3 class="font-display font-bold text-2xl text-m3Ink mt-4">Cardio & Clean Vibe</h3>
+          <p class="text-sm text-m3Sub mt-2 leading-relaxed">Hygienic workout floor, motivating atmosphere, dedicated cardio section, and flexible morning & evening timings.</p>
+        </div>
+        <p class="mt-6 text-xs font-bold text-m3AmberText">Safe & Welcoming Training Atmosphere</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE GOOGLE-FIT STYLE BMI & PROTEIN CALCULATOR -->
+  <section id="calculator" class="px-4 sm:px-6 md:px-10 py-12 max-w-6xl mx-auto reveal">
+    <div class="bg-white border border-black/[0.06] rounded-[34px] p-6 sm:p-10 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left Inputs -->
+        <div class="lg:col-span-6">
+          <span class="inline-block bg-m3Lavender text-purple-800 text-xs font-bold px-3.5 py-1 rounded-full">Interactive Fitness Check</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3Ink mt-3 tracking-tight">Instant BMI & Daily Protein Estimator</h2>
+          <p class="text-sm text-m3Sub mt-2">Apni height aur weight daalo — 2 second mein apna BMI score, daily protein target aur best workout goal jaano.</p>
+
+          <div class="mt-6 space-y-4">
+            <div class="grid grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-m3Ink mb-1.5">Height (cm)</label>
+                <input id="bmiHeight" type="number" value="172" min="120" max="230"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-base font-bold text-m3Ink focus:bg-white focus:border-m3Blue outline-none transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-m3Ink mb-1.5">Weight (kg)</label>
+                <input id="bmiWeight" type="number" value="72" min="30" max="180"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-base font-bold text-m3Ink focus:bg-white focus:border-m3Blue outline-none transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-m3Ink mb-1.5">Primary Goal</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setCalcGoal('Fat Loss', this)" class="calc-goal-btn m3-btn bg-m3Ink text-white text-xs font-bold py-3 rounded-full">Fat Loss</button>
+                <button type="button" onclick="setCalcGoal('Muscle Gain', this)" class="calc-goal-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs font-bold py-3 rounded-full">Muscle Gain</button>
+                <button type="button" onclick="setCalcGoal('General Fitness', this)" class="calc-goal-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs font-bold py-3 rounded-full">Stay Fit</button>
+              </div>
+            </div>
+
+            <button type="button" onclick="calculateMetrics()"
+              class="m3-btn w-full bg-m3Blue hover:bg-blue-700 text-white font-semibold py-3.5 rounded-full text-sm">
+              Calculate My Fitness Plan
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Result Dashboard -->
+        <div class="lg:col-span-6 bg-m3Bg rounded-[28px] p-6 sm:p-8 border border-black/[0.05]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-m3Sub">Your BMI Score</p>
+              <p id="bmiScoreText" class="font-display text-5xl font-extrabold text-m3Ink mt-1">24.3</p>
+            </div>
+            <span id="bmiStatusBadge" class="bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-2 rounded-full">Healthy Range</span>
+          </div>
+
+          <div class="mt-5">
+            <div class="h-3 rounded-full bg-gradient-to-r from-sky-400 via-emerald-500 via-amber-400 to-rose-500 relative overflow-hidden"></div>
+            <div class="relative h-4 mt-1">
+              <span id="bmiMarker" class="absolute top-0 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-m3Ink border-2 border-white shadow transition-all duration-500" style="left: 48%;"></span>
+            </div>
+            <div class="flex justify-between text-[10px] font-semibold text-m3Sub">
+              <span>Underweight</span>
+              <span>Healthy</span>
+              <span>Overweight</span>
+              <span>Obese</span>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-black/[0.05]">
+              <p class="text-[11px] font-semibold text-m3Sub">Daily Protein Target</p>
+              <p id="proteinText" class="font-display text-2xl font-bold text-m3Blue mt-1">115 g / day</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-black/[0.05]">
+              <p class="text-[11px] font-semibold text-m3Sub">Est. Daily Calories</p>
+              <p id="calorieText" class="font-display text-2xl font-bold text-m3Mint mt-1">1,950 kcal</p>
+            </div>
+          </div>
+
+          <p id="bmiAdvice" class="text-xs sm:text-sm text-m3Sub mt-4 leading-relaxed">
+            Recommended: Combine 45 mins of resistance training with 15 mins incline walk + high-protein Indian meals for lean recomposition.
+          </p>
+
+          <button type="button" onclick="applyGoalToTrial()"
+            class="m3-btn mt-5 w-full bg-m3Ink hover:bg-neutral-800 text-white font-semibold py-3.5 rounded-full text-xs sm:text-sm">
+            Start Free Trial With This Goal →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VICKY FITNESS MEMBERSHIP PLANS (EXACT DISCOUNTED PRICING) -->
+  <section id="plans" class="px-4 sm:px-6 md:px-10 py-12 max-w-6xl mx-auto reveal">
+    <div class="text-center max-w-xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-widest text-m3Blue">Special Discount Offers</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl text-m3Ink mt-1.5 tracking-tight">Vicky Fitness Plans</h2>
+      <p class="text-sm text-m3Sub mt-2">Transparent fees with zero hidden charges. Lock your discounted rate directly on WhatsApp.</p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <!-- Monthly Plan -->
+      <div class="bg-white border border-black/[0.07] m3-card m3-card-hover p-8 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-m3MintSoft text-m3Mint text-xs font-bold px-3.5 py-1 rounded-full">Save ₹200 • Monthly</span>
+          <h3 class="font-display text-2xl font-bold text-m3Ink mt-4">Monthly Access</h3>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="font-display text-4xl font-extrabold text-m3Ink">₹999</span>
+            <span class="text-base font-semibold text-m3Sub line-through">₹1,199</span>
+            <span class="text-xs font-medium text-m3Sub">/ month</span>
+          </div>
+
+          <ul class="mt-6 space-y-3 text-sm text-m3Sub">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintSoft text-m3Mint flex items-center justify-center text-xs font-bold">✓</span> Full Strength & Cardio Access</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintSoft text-m3Mint flex items-center justify-center text-xs font-bold">✓</span> General Trainer Guidance</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintSoft text-m3Mint flex items-center justify-center text-xs font-bold">✓</span> Beginner Workout Plan Included</li>
+          </ul>
+        </div>
+
+        <button type="button" onclick="choosePlan('Monthly Offer (₹999 instead of ₹1,199)')"
+          class="m3-btn mt-8 w-full bg-m3Bg hover:bg-m3Ink hover:text-white text-m3Ink font-semibold py-3.5 rounded-full text-sm">
+          Lock ₹999 Offer →
+        </button>
+      </div>
+
+      <!-- Most Popular: 3-Month Transformation Offer -->
+      <div class="bg-m3Ink text-white m3-card m3-card-hover p-8 flex flex-col justify-between shadow-xl relative">
+        <div>
+          <span class="inline-block bg-m3MintBright text-m3Ink text-xs font-extrabold px-3.5 py-1 rounded-full">Best Value • Save ₹1,101</span>
+          <h3 class="font-display text-2xl font-bold text-white mt-4">3-Month Transformation</h3>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="font-display text-4xl font-extrabold text-white">₹2,499</span>
+            <span class="text-base font-semibold text-neutral-400 line-through">₹3,600</span>
+            <span class="text-xs font-medium text-neutral-400">/ 3 months</span>
+          </div>
+          <p class="text-[11px] font-semibold text-m3MintBright mt-1.5">Only ~₹833 per month effective!</p>
+
+          <ul class="mt-6 space-y-3 text-sm text-neutral-200">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Everything in Monthly Access</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Custom Fat-Loss / Muscle Diet Guide</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Monthly Progress & Weight Tracking</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-m3MintBright/20 text-m3MintBright flex items-center justify-center text-xs font-bold">✓</span> Best Plan for Visible Transformation</li>
+          </ul>
+        </div>
+
+        <button type="button" onclick="choosePlan('3-Month Offer (₹2,499 instead of ₹3,600)')"
+          class="m3-btn mt-8 w-full bg-m3MintBright hover:bg-white text-m3Ink font-bold py-3.5 rounded-full text-sm">
+          Lock ₹2,499 Offer →
+        </button>
+      </div>
+
+      <!-- Personal Training Inquiry Card -->
+      <div class="bg-m3BlueSoft border border-blue-200/60 m3-card m3-card-hover p-8 flex flex-col justify-between">
+        <div>
+          <span class="inline-block bg-white text-m3Blue text-xs font-bold px-3.5 py-1 rounded-full">1-on-1 Attention</span>
+          <h3 class="font-display text-2xl font-bold text-m3Ink mt-4">Personal Training</h3>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="font-display text-3xl font-extrabold text-m3Ink">Custom Plan</span>
+          </div>
+          <p class="text-xs text-m3Sub mt-1">Tailored to your body & schedule</p>
+
+          <ul class="mt-6 space-y-3 text-sm text-m3Ink/80">
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white text-m3Blue flex items-center justify-center text-xs font-bold">✓</span> Dedicated Coach Every Session</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white text-m3Blue flex items-center justify-center text-xs font-bold">✓</span> Daily Form, Diet & Goal Tracking</li>
+            <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-white text-m3Blue flex items-center justify-center text-xs font-bold">✓</span> Fastest & Safe Transformation</li>
+          </ul>
+        </div>
+
+        <button type="button" onclick="choosePlan('1-on-1 Personal Training Inquiry')"
+          class="m3-btn mt-8 w-full bg-m3Blue hover:bg-blue-700 text-white font-semibold py-3.5 rounded-full text-sm">
+          Ask About PT on WhatsApp →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FREE TRIAL / OFFER LOCK FORM -->
+  <section id="trial" class="px-4 sm:px-6 md:px-10 py-14 max-w-4xl mx-auto reveal">
+    <div class="bg-white border border-black/[0.07] rounded-[36px] p-7 sm:p-11 shadow-sm">
+      <div class="text-center max-w-lg mx-auto">
+        <span class="inline-block bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-1.5 rounded-full">Instant WhatsApp Pass</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-m3Ink mt-3 tracking-tight">Book Your Visit / Lock Offer</h2>
+        <p class="text-sm text-m3Sub mt-2">Pick your batch timing & goal — direct Vicky Fitness ke WhatsApp par instant confirmation pao.</p>
+      </div>
+
+      <form id="gymTrialForm" class="mt-8 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-m3Ink mb-1.5">Your Full Name</label>
+            <input id="userName" type="text" required placeholder="e.g. Aditya Kumar"
+              class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-sm font-medium text-m3Ink placeholder:text-m3Sub/60 focus:bg-white focus:border-m3Blue outline-none transition" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-m3Ink mb-1.5">Fitness Goal</label>
+            <select id="userGoal"
+              class="w-full px-4 py-3.5 rounded-2xl bg-m3Bg border border-transparent text-sm font-semibold text-m3Ink focus:bg-white focus:border-m3Blue outline-none transition">
+              <option value="Fat Loss">Fat Loss & Conditioning</option>
+              <option value="Muscle Gain">Muscle Gain & Strength</option>
+              <option value="General Fitness">General Fitness & Stamina</option>
+              <option value="1-on-1 Personal Training">1-on-1 Personal Training</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-m3Ink mb-2">Preferred Workout Batch</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="selectBatch(this, 'Morning Batch')" class="batch-btn m3-btn bg-m3Ink text-white text-xs sm:text-sm font-semibold py-3 rounded-full">Morning Batch</button>
+            <button type="button" onclick="selectBatch(this, 'Afternoon Batch')" class="batch-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs sm:text-sm font-semibold py-3 rounded-full">Afternoon Batch</button>
+            <button type="button" onclick="selectBatch(this, 'Evening Batch')" class="batch-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs sm:text-sm font-semibold py-3 rounded-full">Evening Batch</button>
+          </div>
+        </div>
+
+        <input id="selectedPlanInput" type="hidden" value="Free Trial / Discount Offer" />
+
+        <button type="submit"
+          class="m3-btn w-full bg-m3Blue hover:bg-blue-700 text-white font-semibold py-4 rounded-full text-sm sm:text-base shadow-sm">
+          Confirm Pass on WhatsApp →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-black/[0.07] bg-white text-center py-9 px-5 text-xs text-m3Sub mt-6">
+    <p class="font-display font-bold text-base text-m3Ink">Vicky Fitness</p>
+    <p class="mt-1">Monthly ₹999 (Offer) &nbsp;•&nbsp; 3 Months ₹2,499 (Offer) &nbsp;•&nbsp; Call: +91 70503 82717</p>
+    <p class="mt-2.5 text-m3Sub/65">Custom Sample Preview Crafted by Grooty Studio.</p>
+  </footer>
+
+  <!-- MOBILE BOTTOM PILL BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-black/[0.07] px-4 py-3 flex gap-2.5">
+    <a href="tel:+917050382717" class="m3-btn flex-1 text-center bg-m3Bg text-m3Ink font-bold text-xs py-3 rounded-full">
+      Call Gym
+    </a>
+    <a href="#trial" class="m3-btn flex-1 text-center bg-m3Blue text-white font-bold text-xs py-3 rounded-full">
+      Book Free Trial
+    </a>
+  </div>
+
+  <!-- 7. LIVE GEMINI AI FITNESS COACH WIDGET -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50">
+    <div id="gymAiBox" class="chat-closed mb-3 w-[320px] sm:w-[375px] bg-white border border-black/10 rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.16)] overflow-hidden">
+      <div class="bg-m3Ink text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full gemini-fab text-white flex items-center justify-center text-sm font-bold">✦</span>
+          <div>
+            <p class="font-display text-sm font-bold flex items-center gap-1.5">
+              Vicky Fitness AI Coach
+              <span class="w-1.5 h-1.5 rounded-full bg-m3MintBright animate-pulse"></span>
+            </p>
+            <p class="text-[11px] text-neutral-400">24/7 Fees, Diet & Trial Assistant</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleGymChat()" class="m3-btn w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="gymChatMessages" class="p-4 h-64 overflow-y-auto space-y-2.5 text-[12.5px] bg-m3Bg">
+        <div class="bg-white border border-black/[0.06] text-m3Ink px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed shadow-xs">
+          Hey! Main Vicky Fitness ka 24/7 AI Coach hoon. ₹999 monthly offer, ₹2,499 3-month plan, diet ya free trial ke baare mein kuch bhi pooch lo!
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-white border-t border-black/[0.06] flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendGymQuestion('Monthly aur 3-month discount fees kitni hai?')" class="m3-btn whitespace-nowrap text-[11px] bg-m3BlueSoft text-m3Blue font-semibold px-3 py-1.5 rounded-full">Discount Fees?</button>
+        <button type="button" onclick="sendGymQuestion('Fat loss ke liye simple Indian diet tip do')" class="m3-btn whitespace-nowrap text-[11px] bg-m3MintSoft text-m3Mint font-semibold px-3 py-1.5 rounded-full">Fat Loss Tip?</button>
+        <button type="button" onclick="sendGymQuestion('Free trial kaise book karun?')" class="m3-btn whitespace-nowrap text-[11px] bg-m3Bg text-m3Ink font-semibold px-3 py-1.5 rounded-full">Free Trial?</button>
+      </div>
+
+      <form id="gymChatForm" class="p-2.5 bg-white border-t border-black/[0.06] flex items-center gap-2">
+        <input id="gymChatInput" type="text" placeholder="Ask about fees, diet, trial..."
+          class="flex-1 bg-m3Bg rounded-full px-4 py-2.5 text-xs text-m3Ink placeholder:text-m3Sub/70 outline-none focus:ring-2 focus:ring-m3Blue/25" />
+        <button id="gymSendBtn" type="submit" class="m3-btn bg-m3Blue hover:bg-blue-700 text-white font-semibold text-xs px-4 py-2.5 rounded-full">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <button type="button" onclick="toggleGymChat()"
+      class="m3-btn gemini-fab ml-auto flex items-center gap-2 text-white font-display font-semibold text-xs sm:text-sm px-5 py-3.5 rounded-full">
+      <span class="text-base leading-none">✦</span>
+      Ask AI Coach
+    </button>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const gymPhone = "917050382717";
+    let selectedBatch = "Morning Batch";
+    let calcGoal = "Fat Loss";
+
+    function setCalcGoal(goalName, btn) {
+      calcGoal = goalName;
+      document.querySelectorAll(".calc-goal-btn").forEach(b => {
+        b.className = "calc-goal-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs font-bold py-3 rounded-full";
+      });
+      btn.className = "calc-goal-btn m3-btn bg-m3Ink text-white text-xs font-bold py-3 rounded-full";
+      calculateMetrics();
+    }
+
+    function calculateMetrics() {
+      const h = parseFloat(document.getElementById("bmiHeight").value);
+      const w = parseFloat(document.getElementById("bmiWeight").value);
+      if (!h || !w || h < 100 || w < 25) return;
+
+      const hm = h / 100;
+      const bmi = (w / (hm * hm)).toFixed(1);
+      document.getElementById("bmiScoreText").textContent = bmi;
+
+      const badge = document.getElementById("bmiStatusBadge");
+      const advice = document.getElementById("bmiAdvice");
+      const marker = document.getElementById("bmiMarker");
+
+      const pct = Math.min(94, Math.max(6, ((bmi - 15) / 20) * 100));
+      marker.style.left = pct + "%";
+
+      let statusText = "Healthy Range";
+      let badgeClasses = "bg-m3MintSoft text-m3Mint text-xs font-bold px-4 py-2 rounded-full";
+      if (bmi < 18.5) {
+        statusText = "Underweight";
+        badgeClasses = "bg-m3BlueSoft text-m3Blue text-xs font-bold px-4 py-2 rounded-full";
+      } else if (bmi >= 25 && bmi < 30) {
+        statusText = "Overweight";
+        badgeClasses = "bg-m3AmberSoft text-m3AmberText text-xs font-bold px-4 py-2 rounded-full";
+      } else if (bmi >= 30) {
+        statusText = "High BMI";
+        badgeClasses = "bg-rose-100 text-rose-700 text-xs font-bold px-4 py-2 rounded-full";
+      }
+      badge.textContent = statusText;
+      badge.className = badgeClasses;
+
+      let proteinMult = 1.6;
+      let calOffset = -350;
+      if (calcGoal === "Muscle Gain") {
+        proteinMult = 1.8;
+        calOffset = 300;
+        advice.textContent = "Recommended: 4–5 days strength training + high-protein Indian meals (paneer, eggs, soya, dal, whey) at Vicky Fitness.";
+      } else if (calcGoal === "General Fitness") {
+        proteinMult = 1.4;
+        calOffset = 0;
+        advice.textContent = "Recommended: 3–4 days balanced strength + cardio sessions to build energy, posture, and daily stamina.";
+      } else {
+        advice.textContent = "Recommended: 45 mins strength training + 15 mins cardio in a mild calorie deficit to burn fat while keeping muscle.";
+      }
+
+      const estMaintenance = Math.round(w * 30);
+      const targetCals = Math.max(1400, estMaintenance + calOffset);
+      const targetProtein = Math.round(w * proteinMult);
+
+      document.getElementById("proteinText").textContent = `${targetProtein} g / day`;
+      document.getElementById("calorieText").textContent = `${targetCals.toLocaleString("en-IN")} kcal`;
+    }
+
+    function applyGoalToTrial() {
+      const sel = document.getElementById("userGoal");
+      if (sel) sel.value = calcGoal;
+      document.getElementById("trial").scrollIntoView({ behavior: "smooth" });
+    }
+
+    calculateMetrics();
+
+    function choosePlan(planLabel) {
+      document.getElementById("selectedPlanInput").value = planLabel;
+      if (planLabel.includes("Personal")) {
+        document.getElementById("userGoal").value = "1-on-1 Personal Training";
+      }
+      document.getElementById("trial").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectBatch(btn, batchText) {
+      selectedBatch = batchText;
+      document.querySelectorAll(".batch-btn").forEach(b => {
+        b.className = "batch-btn m3-btn bg-m3Bg text-m3Ink hover:bg-black/10 text-xs sm:text-sm font-semibold py-3 rounded-full";
+      });
+      btn.className = "batch-btn m3-btn bg-m3Ink text-white text-xs sm:text-sm font-semibold py-3 rounded-full";
+    }
+
+    document.getElementById("gymTrialForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("userName").value.trim();
+      const goal = document.getElementById("userGoal").value;
+      const plan = document.getElementById("selectedPlanInput").value;
+      const submitBtn = this.querySelector('button[type="submit"]');
+
+      submitBtn.textContent = "Opening WhatsApp...";
+      const msg = `Hi Vicky Fitness! Mera naam ${name} hai. Mujhe gym join / free trial ke baare mein baat karni hai:\n• Goal: ${goal}\n• Preferred Batch: ${selectedBatch}\n• Plan: ${plan}`;
+      window.open(`https://wa.me/${gymPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      setTimeout(() => {
+        submitBtn.textContent = "Confirm Pass on WhatsApp →";
+        document.getElementById("gymTrialForm").reset();
+      }, 2500);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    function toggleGymChat() {
+      const box = document.getElementById("gymAiBox");
+      const isClosed = box.classList.contains("chat-closed");
+      box.classList.toggle("chat-closed", !isClosed);
+      box.classList.toggle("chat-open", isClosed);
+    }
+
+    function appendGymMsg(text, isUser) {
+      const box = document.getElementById("gymChatMessages");
+      const div = document.createElement("div");
+      div.className = isUser
+        ? "bg-m3Blue text-white px-3.5 py-2.5 rounded-2xl rounded-tr-md ml-auto max-w-[85%] leading-relaxed"
+        : "bg-white border border-black/[0.06] text-m3Ink px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed shadow-xs";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function sendGymQuestion(questionText) {
+      const text = questionText.trim();
+      if (!text) return;
+
+      const sendBtn = document.getElementById("gymSendBtn");
+      appendGymMsg(text, true);
+      const loadingBubble = appendGymMsg("Typing...", false);
+      sendBtn.disabled = true;
+      sendBtn.textContent = "...";
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        loadingBubble.textContent = res.ok
+          ? data.reply
+          : (data.error || "Abhi AI server connect nahi hua. Neeche form se seedha Vicky Fitness ke WhatsApp par jud jaayein!");
+      } catch (err) {
+        loadingBubble.textContent = "Neeche Book Visit form se seedha WhatsApp par jud jaayein!";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+        const box = document.getElementById("gymChatMessages");
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    document.getElementById("gymChatForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("gymChatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      sendGymQuestion(q);
+    });
+  </script>
+</body>
+</html>
